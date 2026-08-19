@@ -20,7 +20,7 @@ const openProject = async (api, ID) => {
         if (responseData) {
             console.log(`[!] Proekt muvaffaqiyatli ochildi`)
             console.log(`[!] Status: ${responseData.status}`)
-            console.log(`\n----------  Xavfsizlik skanerlanmoqda . . .  ----------\n`)
+            console.log(`\n----------  Node configuratsiya olinmoqda . . .  ----------\n`)
         }
 
     } catch (eroor) {

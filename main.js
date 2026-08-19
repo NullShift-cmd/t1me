@@ -2,6 +2,7 @@ const { error } = require('console');
 const readline = require('readline')
 const { getNodes } = require('./modules/getNode.js')
 const { openProject } = require('./modules/openProject.js')
+const { vlanTrunk } = require('./modules/vlanTrunk.js')
 const api = "http://localhost:3080/v2/projects"
 
 const mano = readline.createInterface({
@@ -60,6 +61,10 @@ mano.question(("fayilingiz nomi: \n"), (javob) => {
                             }
                         }, 2100)
 
+                        setTimeout(() => {
+                            vlanTrunk(ID, api)
+                        }, 5000)
+
                     } else {
                         console.log("\n----------  Project topilmadi :(  -----------\n")
                     }
@@ -68,7 +73,7 @@ mano.question(("fayilingiz nomi: \n"), (javob) => {
                 }, 2000)
             }
         } catch (error) {
-            console.log(`Xatolik: ${error.message}`)
+            console.log(`GNS3 yoqilmagan: ${error.message}`)
         }
     }
 
